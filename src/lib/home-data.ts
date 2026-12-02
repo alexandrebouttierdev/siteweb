@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
 import { icon, type Tech } from './projects';
-import { asset } from './site';
 
 type Level = 'pro' | 'prod' | 'lab';
 
@@ -92,7 +91,8 @@ export type TimelineEntry = {
   place: string;
   note: string;
   dot: CSSProperties;
-  logo?: { alt: string; src: string };
+  /** Affiche le logo de l'ENI École Informatique sous l'entrée. */
+  eni?: boolean;
 };
 
 export const TIMELINE: TimelineEntry[] = [
@@ -110,7 +110,7 @@ export const TIMELINE: TimelineEntry[] = [
     place: 'Campus de Rennes · en cours',
     note: 'Stage recherché du 30 mars au 21 mai 2027.',
     dot: dot('#66e0d1'),
-    logo: { alt: 'ENI École Informatique', src: asset('/icons/eni.png') },
+    eni: true,
   },
   { date: 'Objectif', title: 'DevOps & Cloud', place: 'Idéalement en alternance', note: 'Infrastructure, automatisation, observabilité.', dot: dot('#a68bfa', true) },
 ];

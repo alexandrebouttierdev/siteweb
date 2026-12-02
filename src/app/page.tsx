@@ -5,7 +5,7 @@ import { Footer } from '@/components/Footer';
 import { HomeHeader } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
 import { Motion } from '@/components/Motion';
-import { Cursor, ProjectCard, SkillCard, StagePulse, TechPill, TimelineItem } from '@/components/ui';
+import { Cursor, EniLogo, ProjectCard, SkillCard, StagePulse, TechPill, TimelineItem } from '@/components/ui';
 import { MONO_STACK, SKILLS, TIMELINE } from '@/lib/home-data';
 import { img } from '@/lib/images';
 import { PROJECTS, projectPath } from '@/lib/projects';
@@ -95,7 +95,7 @@ export default function HomePage() {
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 22px", marginTop: "24px", color: "#9aa6b7", fontSize: ".78rem" }}>
               <span style={{ display: "flex", alignItems: "center", gap: "9px" }}><span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#69a8ff" }}></span>Rennes, France</span>
-              <span style={{ display: "flex", alignItems: "center", gap: "9px" }}>Formation TSSR à <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "3px 10px 3px 3px", border: "1px solid #293445", borderRadius: "7px", background: "rgba(255,255,255,.02)", color: "#edf2f8", fontWeight: "700" }}><img src={asset("/icons/eni.png")} alt="" width="22" height="22" style={{ display: "block", width: "22px", height: "22px", borderRadius: "5px", background: "#1a2230" }} /><span>ENI École Informatique</span></span></span>
+              <span style={{ display: "flex", alignItems: "center", gap: "9px" }}>Formation TSSR à <EniLogo height={20} /></span>
             </div>
           </div>
 
@@ -139,7 +139,7 @@ export default function HomePage() {
             </div>
             <div data-reveal="" style={{ border: "1px solid #252d3a", borderRadius: "14px", background: "#11151d", padding: "24px" }}>
               <div style={{ display: "grid", gridTemplateColumns: "38px 1fr", gap: "14px", padding: "9px 0" }}><span style={{ width: "36px", height: "36px", display: "grid", placeItems: "center", borderRadius: "9px", color: "#69a8ff", background: "rgba(105,168,255,.1)", font: ".9rem var(--font-mono)" }}>&lt;/&gt;</span><div><strong style={{ display: "block", fontSize: ".9rem" }}>Développement logiciel</strong><small style={{ color: "#9aa6b7", fontSize: ".78rem" }}>Environ 6 ans · JavaScript, TypeScript, React, React Native, Node.js, NestJS, PostgreSQL</small></div></div>
-              <div style={{ display: "grid", gridTemplateColumns: "38px 1fr", gap: "14px", borderTop: "1px solid #252d3a", marginTop: "10px", padding: "20px 0 9px" }}><span style={{ width: "36px", height: "36px", display: "grid", placeItems: "center", borderRadius: "9px", color: "#66e0d1", background: "rgba(102,224,209,.1)", font: ".9rem var(--font-mono)" }}>$_</span><div><strong style={{ display: "block", fontSize: ".9rem" }}>Systèmes & réseaux</strong><small style={{ color: "#9aa6b7", fontSize: ".78rem" }}>Technicien Supérieur Systèmes et Réseaux · oct. 2026 – mai 2027</small><span style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "12px", padding: "10px 12px", border: "1px solid #252d3a", borderRadius: "9px", background: "#0d1118" }}><img src={asset("/icons/eni.png")} alt="" width="34" height="34" style={{ display: "block", width: "34px", height: "34px", borderRadius: "7px", background: "#1a2230", flex: "none" }} /><span style={{ display: "flex", flexDirection: "column", lineHeight: "1.3" }}><span style={{ fontSize: ".84rem", fontWeight: "700", color: "#edf2f8" }}>ENI École Informatique</span><span style={{ font: ".64rem var(--font-mono)", color: "#71839b", letterSpacing: ".06em" }}>CAMPUS DE RENNES</span></span></span></div></div>
+              <div style={{ display: "grid", gridTemplateColumns: "38px 1fr", gap: "14px", borderTop: "1px solid #252d3a", marginTop: "10px", padding: "20px 0 9px" }}><span style={{ width: "36px", height: "36px", display: "grid", placeItems: "center", borderRadius: "9px", color: "#66e0d1", background: "rgba(102,224,209,.1)", font: ".9rem var(--font-mono)" }}>$_</span><div><strong style={{ display: "block", fontSize: ".9rem" }}>Systèmes & réseaux</strong><small style={{ color: "#9aa6b7", fontSize: ".78rem" }}>Technicien Supérieur Systèmes et Réseaux · oct. 2026 – mai 2027</small><span style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "12px", padding: "10px 12px", border: "1px solid #252d3a", borderRadius: "9px", background: "#0d1118" }}><EniLogo height={26} /><span style={{ font: ".64rem var(--font-mono)", color: "#71839b", letterSpacing: ".06em" }}>CAMPUS DE RENNES</span></span></div></div>
               <div style={{ display: "grid", gridTemplateColumns: "38px 1fr", gap: "14px", borderTop: "1px solid #252d3a", marginTop: "10px", padding: "20px 0 9px" }}><span style={{ width: "36px", height: "36px", display: "grid", placeItems: "center", borderRadius: "9px", color: "#a68bfa", background: "rgba(166,139,250,.1)", font: ".9rem var(--font-mono)" }}>↗</span><div><strong style={{ display: "block", fontSize: ".9rem" }}>Prochaine étape</strong><small style={{ color: "#9aa6b7", fontSize: ".78rem" }}>Automatisation, conteneurs, observabilité et Cloud, en alternance</small></div></div>
             </div>
           </div>

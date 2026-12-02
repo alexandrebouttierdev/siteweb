@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { LEVELS, type Skill, type TimelineEntry } from '@/lib/home-data';
 import { projectPath, type Project, type Tech } from '@/lib/projects';
+import { asset } from '@/lib/site';
 
 const MONO = 'var(--font-mono)';
 
@@ -12,6 +13,15 @@ export function TechIcon({ src }: { src: string }) {
       aria-hidden="true"
       style={{ display: 'inline-block', width: '1.15em', height: '1.15em', flex: 'none', background: `url(${src}) center / contain no-repeat` }}
     />
+  );
+}
+
+/** Logo officiel de l'ENI École Informatique (texte gris foncé) : posé sur une pastille blanche pour rester lisible sur fond sombre. */
+export function EniLogo({ height = 22, style }: { height?: number; style?: CSSProperties }) {
+  return (
+    <span style={{ display: 'inline-flex', alignItems: 'center', flex: 'none', padding: `${Math.round(height * 0.2)}px ${Math.round(height * 0.38)}px`, borderRadius: 7, background: '#fff', ...style }}>
+      <img src={asset('/icons/eni-ecole-informatique.png')} alt="ENI École Informatique" width={210} height={54} style={{ display: 'block', height, width: 'auto' }} />
+    </span>
   );
 }
 
@@ -165,12 +175,7 @@ export function TimelineItem({ item: t, last }: { item: TimelineEntry; last: boo
       <p style={{ margin: 0, color: '#69a8ff', font: `.72rem ${MONO}` }}>{t.date}</p>
       <h3 style={{ fontSize: '.98rem', margin: '8px 0 4px', fontWeight: 700 }}>{t.title}</h3>
       <p style={{ color: '#9aa6b7', fontSize: '.8rem', margin: 0 }}>{t.place}</p>
-      {t.logo && (
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, marginTop: 10, padding: '4px 10px 4px 4px', border: '1px solid #293445', borderRadius: 8 }}>
-          <img src={t.logo.src} alt="" width={28} height={28} style={{ display: 'block', width: 28, height: 28, flex: 'none', borderRadius: 6, background: '#1a2230' }} />
-          <span style={{ fontSize: '.76rem', fontWeight: 700, color: '#edf2f8', whiteSpace: 'nowrap' }}>{t.logo.alt}</span>
-        </span>
-      )}
+      {t.eni && <EniLogo height={22} style={{ marginTop: 10 }} />}
       <p style={{ color: '#71839b', fontSize: '.76rem', margin: '6px 0 0' }}>{t.note}</p>
     </li>
   );
