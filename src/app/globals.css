@@ -287,6 +287,28 @@ button {
   }
 }
 
+/* ---------- État initial des animations d'entrée ----------
+   Comme dans la maquette, le titre et le terminal ne s'affichent pas « finis » avant
+   le démarrage des animations : ils restent masqués jusqu'à ce que Motion pose
+   data-motion sur <html>. Sécurité : si le JavaScript ne s'exécute pas, ils
+   réapparaissent d'eux-mêmes au bout de 2,5 s. */
+@keyframes entree-secours {
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-js]:not([data-motion]) [data-anim='hero'] > * {
+    opacity: 0;
+    animation: entree-secours 0.4s 2.5s forwards;
+  }
+  html[data-js]:not([data-motion]) [data-anim='term'] > * {
+    clip-path: inset(0 100% 0 0);
+    animation: entree-secours 0.4s 2.5s forwards;
+  }
+}
+
 /* ---------- Mouvement réduit ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {

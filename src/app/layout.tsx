@@ -91,7 +91,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${manrope.variable} ${dmMono.variable}`}>
+    // data-js est posé avant le premier affichage : il permet de masquer l'en-tête animé
+    // jusqu'au départ des animations (voir globals.css et Motion.tsx).
+    <html lang="fr" className={`${manrope.variable} ${dmMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.setAttribute('data-js','')" }} />
+      </head>
       <body>
         <a href="#contenu" className="skip-link">
           Aller au contenu

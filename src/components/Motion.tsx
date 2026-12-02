@@ -8,8 +8,11 @@ import { useEffect } from 'react';
  */
 export function Motion() {
   useEffect(() => {
+    const root = document.documentElement;
+    // Lève le masquage initial (globals.css), une fois les animations lancées ou impossibles.
+    const ready = () => root.setAttribute('data-motion', '');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+    if (reduce || !('IntersectionObserver' in window) || !Element.prototype.animate) return ready();
 
     const E = 'cubic-bezier(.2,.7,.2,1)';
     const animations: Animation[] = [];
@@ -25,6 +28,9 @@ export function Motion() {
         const cmd = !!el.querySelector('span');
         run(el, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: cmd ? 650 : 1, delay: 700 + i * 380, easing: cmd ? 'steps(28, end)' : 'linear', fill: 'backwards' });
       });
+
+    // Les animations d'entrée ci-dessus tiennent déjà leur état de départ (fill: backwards).
+    ready();
 
     document.querySelectorAll('[data-anim="led"]').forEach((el, i) =>
       run(el, [{ opacity: 1 }, { opacity: 0.3 }, { opacity: 1 }], { duration: 1400 + ((i * 523) % 1800), delay: (i * 337) % 1200, iterations: Infinity, easing: 'ease-in-out' }),
