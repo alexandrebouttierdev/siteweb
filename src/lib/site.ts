@@ -14,6 +14,9 @@ export const SITE = {
   shortTitle: 'Alexandre Bouttier',
   description:
     "Alexandre Bouttier, Technicien Systèmes & Réseaux en formation à l'ENI Rennes, orientation DevOps et Cloud. Développeur web et mobile de métier depuis six ans. Recherche de stage TSSR du 30 mars au 21 mai 2027.",
+  /** Version courte (≤ 160 caractères) pour la balise meta description et les aperçus de partage. */
+  metaDescription:
+    'Technicien systèmes & réseaux en formation à l\'ENI Rennes, orienté DevOps. Six ans de développement web et mobile. Stage TSSR du 30 mars au 21 mai 2027.',
   jobTitle: 'Technicien Supérieur Systèmes et Réseaux (en formation) · DevOps',
   email: 'alexandrebouttier@gmail.com',
   linkedin: 'https://www.linkedin.com/in/alexandrebouttier/',
@@ -25,6 +28,16 @@ export const SITE = {
   locale: 'fr_FR',
   themeColor: '#0b0d12',
 } as const;
+
+/** Coupe un texte à `max` caractères sur une fin de mot, avec « … ». */
+export const truncate = (text: string, max = 160) => {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  // De préférence sur une fin de phrase, si elle garde l'essentiel du texte.
+  const sentence = t.slice(0, max).lastIndexOf('. ');
+  if (sentence >= max * 0.6) return t.slice(0, sentence + 1);
+  return `${t.slice(0, max - 1).replace(/[\s,;:.·—-]+\S*$/, '')}…`;
+};
 
 /** Préfixe un fichier de `public/` (ou une route générée) avec le chemin de base. */
 export const asset = (path: string) => `${BASE_PATH}${path}`;

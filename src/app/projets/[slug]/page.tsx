@@ -11,7 +11,7 @@ import { ShotGallery } from '@/components/ShotGallery';
 import { TechIcon } from '@/components/ui';
 import { OG_SIZE } from '@/lib/og';
 import { getProject, PROJECTS, projectPath } from '@/lib/projects';
-import { absoluteAssetUrl, absoluteUrl, SITE } from '@/lib/site';
+import { absoluteAssetUrl, absoluteUrl, SITE, truncate } from '@/lib/site';
 
 type Params = { slug: string };
 
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const p = getProject(slug);
   if (!p) return {};
   const title = `${p.name} · ${p.kind}`;
-  const description = `${p.tagline} ${p.summary}`.slice(0, 300);
+  const description = truncate(p.summary);
   const path = projectPath(p.slug);
   const og = `${path}/og.png`;
   return {

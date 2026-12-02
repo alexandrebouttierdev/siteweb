@@ -1,8 +1,16 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Footer } from '@/components/Footer';
 import { ProjectHeader } from '@/components/Header';
 
-export const metadata = { title: 'Page introuvable', robots: { index: false } };
+export const metadata: Metadata = {
+  title: 'Page introuvable',
+  description: undefined,
+  robots: { index: false, follow: true },
+  alternates: { canonical: null },
+  openGraph: null,
+  twitter: null,
+};
 
 export default function NotFound() {
   return (
