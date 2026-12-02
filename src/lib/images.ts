@@ -1,3 +1,5 @@
+import { asset } from "./site";
+
 /** Dimensions réelles des captures (pour next/image et éviter les décalages de mise en page). */
 export const IMAGE_SIZES: Record<string, [number, number]> = {
   'afterbudget/dashboard.webp': [1240, 780],
@@ -30,5 +32,5 @@ export type Img = { src: string; width: number; height: number };
 export const img = (key: string): Img => {
   const size = IMAGE_SIZES[key];
   if (!size) throw new Error(`Image inconnue : ${key}`);
-  return { src: `/images/projects/${key}`, width: size[0], height: size[1] };
+  return { src: asset(`/images/projects/${key}`), width: size[0], height: size[1] };
 };

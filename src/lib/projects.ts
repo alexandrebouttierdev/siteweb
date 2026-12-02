@@ -1,9 +1,10 @@
 import { img, type Img } from './images';
+import { BASE_PATH } from './site';
 
 export type Tech = { name: string; icon?: string };
 
 /** Icône Simple Icons stockée dans /public/icons (couleur facultative). */
-export const icon = (slug: string, color?: string) => `/icons/${slug}${color ? '-' + color : ''}.svg`;
+export const icon = (slug: string, color?: string) => `${BASE_PATH}/icons/${slug}${color ? '-' + color : ''}.svg`;
 const S = (name: string, slug?: string, color?: string): Tech => (slug ? { name, icon: icon(slug, color) } : { name });
 
 export type Shot = Img & { caption: string; bar: string };

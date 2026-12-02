@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
-import { SITE } from '@/lib/site';
+import { OG_ALT, OG_SIZE } from '@/lib/og';
+import { asset, SITE } from '@/lib/site';
 import './globals.css';
 
 /* Polices auto-hébergées (aucune requête vers Google Fonts, préchargées par Next.js). */
@@ -59,11 +60,17 @@ export const metadata: Metadata = {
     siteName: SITE.shortTitle,
     title: SITE.title,
     description: SITE.description,
+    images: [{ url: '/og.png', ...OG_SIZE, alt: OG_ALT, type: 'image/png' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: SITE.title,
     description: SITE.description,
+    images: [{ url: '/og.png', alt: OG_ALT }],
+  },
+  icons: {
+    icon: [{ url: asset('/icon.svg'), type: 'image/svg+xml', sizes: 'any' }],
+    apple: [{ url: asset('/apple-touch-icon.png'), sizes: '180x180', type: 'image/png' }],
   },
   robots: {
     index: true,

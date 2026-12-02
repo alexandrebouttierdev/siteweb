@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { SITE } from '@/lib/site';
+import { asset, SITE } from '@/lib/site';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -7,13 +7,15 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: 'A. Bouttier',
     description: SITE.description,
     lang: 'fr',
-    start_url: '/',
+    start_url: asset('/'),
     display: 'standalone',
     background_color: SITE.themeColor,
     theme_color: SITE.themeColor,
     icons: [
-      { src: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
-      { src: '/apple-icon', type: 'image/png', sizes: '180x180' },
+      { src: asset('/icon.svg'), type: 'image/svg+xml', sizes: 'any' },
+      { src: asset('/apple-touch-icon.png'), type: 'image/png', sizes: '180x180' },
     ],
   };
 }
+
+export const dynamic = 'force-static';

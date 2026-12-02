@@ -9,8 +9,9 @@ import { ProjectHeader } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
 import { ShotGallery } from '@/components/ShotGallery';
 import { TechIcon } from '@/components/ui';
+import { OG_SIZE } from '@/lib/og';
 import { getProject, PROJECTS, projectPath } from '@/lib/projects';
-import { absoluteUrl, SITE } from '@/lib/site';
+import { absoluteAssetUrl, absoluteUrl, SITE } from '@/lib/site';
 
 type Params = { slug: string };
 
@@ -27,13 +28,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const title = `${p.name} · ${p.kind}`;
   const description = `${p.tagline} ${p.summary}`.slice(0, 300);
   const path = projectPath(p.slug);
+  const og = `${path}/og.png`;
   return {
     title,
     description,
     keywords: [p.name, ...p.keywords, 'Alexandre Bouttier', 'portfolio'],
     alternates: { canonical: path },
-    openGraph: { type: 'article', url: path, title: `${title} — ${SITE.shortTitle}`, description, siteName: SITE.shortTitle, locale: SITE.locale },
-    twitter: { card: 'summary_large_image', title: `${title} — ${SITE.shortTitle}`, description },
+    openGraph: { type: 'article', url: path, title: `${title} — ${SITE.shortTitle}`, description, siteName: SITE.shortTitle, locale: SITE.locale, images: [{ url: og, ...OG_SIZE, alt: `${p.name} — ${SITE.shortTitle}`, type: 'image/png' }] },
+    twitter: { card: 'summary_large_image', title: `${title} — ${SITE.shortTitle}`, description, images: [{ url: og, alt: `${p.name} — ${SITE.shortTitle}` }] },
   };
 }
 
@@ -85,7 +87,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         operatingSystem: p.operatingSystem,
         url,
         sameAs: p.links.map((l) => l.href),
-        image: (p.shots?.[0] ?? p.phones?.[0]) ? absoluteUrl((p.shots?.[0] ?? p.phones![0]).src) : undefined,
+        image: (p.shots?.[0] ?? p.phones?.[0]) ? absoluteAssetUrl((p.shots?.[0] ?? p.phones![0]).src) : undefined,
         dateCreated: p.year,
         author: { '@type': 'Person', '@id': absoluteUrl('/#alexandre'), name: SITE.name, url: SITE.url },
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },

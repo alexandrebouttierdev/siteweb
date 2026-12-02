@@ -1,15 +1,15 @@
-import { ogImage, OG_SIZE } from '@/lib/og';
+import { ogImage } from '@/lib/og';
 import { getProject, PROJECTS } from '@/lib/projects';
 
-export const alt = 'Projet — Alexandre Bouttier';
-export const size = OG_SIZE;
-export const contentType = 'image/png';
+// Une image de partage par projet, exportée en fichier statique « projets/<slug>/og.png ».
+export const dynamic = 'force-static';
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
 }
 
-export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
+export async function GET(_req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = getProject(slug)!;
   return ogImage({

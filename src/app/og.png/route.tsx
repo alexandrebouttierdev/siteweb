@@ -1,10 +1,9 @@
-import { ogImage, OG_SIZE } from '@/lib/og';
+import { ogImage } from '@/lib/og';
 
-export const alt = 'Alexandre Bouttier — Systèmes, Réseaux & DevOps';
-export const size = OG_SIZE;
-export const contentType = 'image/png';
+// Généré une fois au build : exporté en fichier statique « og.png » (GitHub Pages).
+export const dynamic = 'force-static';
 
-export default function Image() {
+export function GET() {
   return ogImage({
     eyebrow: 'DevOps · Infrastructure · Cloud',
     title: "Du code à l'infrastructure.",

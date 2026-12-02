@@ -1,5 +1,14 @@
+/**
+ * Chemin de base du site (ex. « /siteweb » sur GitHub Pages sans domaine personnalisé, « » sinon).
+ * Fourni au build par le workflow GitHub Actions (actions/configure-pages).
+ */
+export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/$/, '');
+
+/** URL publique complète du site, chemin de base inclus, sans « / » final. */
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.alexandrebouttier.fr').replace(/\/$/, '');
+
 export const SITE = {
-  url: 'https://www.alexandrebouttier.fr',
+  url: SITE_URL,
   name: 'Alexandre Bouttier',
   title: 'Alexandre Bouttier — Systèmes, Réseaux & DevOps',
   shortTitle: 'Alexandre Bouttier',
@@ -12,9 +21,23 @@ export const SITE = {
   city: 'Rennes',
   region: 'Bretagne',
   country: 'FR',
-  cv: '/cv-alexandre-bouttier.pdf',
+  cv: `${BASE_PATH}/cv-alexandre-bouttier.pdf`,
   locale: 'fr_FR',
   themeColor: '#0b0d12',
 } as const;
 
-export const absoluteUrl = (path = '/') => new URL(path, SITE.url).toString();
+/** Préfixe un fichier de `public/` (ou une route générée) avec le chemin de base. */
+export const asset = (path: string) => `${BASE_PATH}${path}`;
+
+/** URL absolue d'une page du site (chemin relatif à la racine du site, ex. « /projets/x »). */
+export const absoluteUrl = (path = '/') => `${SITE.url}${withTrailingSlash(path)}`;
+
+/** Les pages sont exportées en « dossier/index.html » : leurs URL finissent par « / ». */
+function withTrailingSlash(path: string) {
+  const [p, hash] = path.split('#');
+  const s = p.endsWith('/') || /\.[a-z0-9]+$/i.test(p) ? p : `${p}/`;
+  return hash === undefined ? s : `${s}#${hash}`;
+}
+
+/** URL absolue d'un fichier déjà préfixé par `asset()`. */
+export const absoluteAssetUrl = (src: string) => new URL(src, `${SITE.url}/`).toString();
