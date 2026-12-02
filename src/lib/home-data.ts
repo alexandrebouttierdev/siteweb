@@ -110,7 +110,7 @@ export const TIMELINE: TimelineEntry[] = [
     place: 'Campus de Rennes · en cours',
     note: 'Stage recherché du 30 mars au 21 mai 2027.',
     dot: dot('#66e0d1'),
-    logo: { alt: 'ENI École Informatique', src: asset('/icons/eni.svg') },
+    logo: { alt: 'ENI École Informatique', src: asset('/icons/eni.png') },
   },
   { date: 'Objectif', title: 'DevOps & Cloud', place: 'Idéalement en alternance', note: 'Infrastructure, automatisation, observabilité.', dot: dot('#a68bfa', true) },
 ];
