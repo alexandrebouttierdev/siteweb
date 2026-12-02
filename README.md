@@ -69,5 +69,4 @@ Chaque push sur `main` lance le workflow `.github/workflows/deploy.yml` : `next 
 
 ## À faire
 
-- Déposer le CV dans `public/cv-alexandre-bouttier.pdf` (les boutons « Télécharger mon CV » pointent dessus).
 - Compléter le bloc « [ À compléter : stockage, plan d'adressage, identifiants des VLAN ] » dans `src/app/page.tsx`.
