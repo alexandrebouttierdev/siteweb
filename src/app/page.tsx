@@ -31,7 +31,7 @@ const personLd = {
       sameAs: [SITE.linkedin, SITE.github],
       alumniOf: [{ '@type': 'EducationalOrganization', name: 'La Code Académie (AFPA)', address: 'Rennes' }],
       affiliation: { '@type': 'EducationalOrganization', name: 'ENI École Informatique', address: 'Rennes' },
-      knowsAbout: ['Linux', 'Debian', 'systemd', 'Réseaux TCP/IP', 'VLAN', 'OPNsense', 'Docker', 'Ansible', 'Cloudflare Tunnel', 'Supervision', 'DevOps', 'React', 'React Native', 'Node.js', 'NestJS', 'PostgreSQL', 'TypeScript', 'Go', 'Rust'],
+      knowsAbout: ['Linux', 'Debian', 'systemd', 'Réseaux TCP/IP', 'VLAN', 'OPNsense', 'Docker', 'Ansible', 'Cloudflare Tunnel', 'Traefik', 'CI/CD', 'DevSecOps', 'Supervision', 'DevOps', 'React', 'React Native', 'Node.js', 'NestJS', 'PostgreSQL', 'TypeScript', 'Go', 'Rust'],
       seeks: {
         '@type': 'Demand',
         name: 'Stage Technicien Supérieur Systèmes et Réseaux (TSSR) du 30 mars au 21 mai 2027',
@@ -162,7 +162,7 @@ export default function HomePage() {
         <section id="projets" style={{ padding: "clamp(56px,8vw,76px) 0", borderTop: "1px solid rgba(255,255,255,.07)" }}>
           <div data-reveal="" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "end", gap: "20px 28px", marginBottom: "34px" }}>
             <div><p style={{ margin: "0", color: "#66e0d1", font: "500 .72rem var(--font-mono)", letterSpacing: ".12em", textTransform: "uppercase" }}>Réalisations</p><h2 style={{ fontSize: "clamp(1.8rem,3vw,2.7rem)", letterSpacing: "-.06em", lineHeight: "1.15", margin: "9px 0 0", fontWeight: "800", maxWidth: "17ch", textWrap: "balance" }}>Du concret, pas seulement des lignes sur un CV.</h2></div>
-            <p style={{ maxWidth: "440px", margin: "0", color: "#9aa6b7", fontSize: ".9rem" }}>Cinq projets personnels menés de A à Z, du code jusqu'à la production. Chaque projet a sa page détaillée.</p>
+            <p style={{ maxWidth: "440px", margin: "0", color: "#9aa6b7", fontSize: ".9rem" }}>Six projets personnels menés de A à Z, du code jusqu'à la production. Chaque projet a sa page détaillée.</p>
           </div>
 
           <Link className="h-card" href="/projets/monoops" data-reveal="" aria-label="MonoOps, voir le projet" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,400px),1fr))", border: "1px solid #252d3a", borderRadius: "15px", background: "#11151d", overflow: "hidden", color: "#edf2f8", transition: "border-color .25s,transform .25s" }}>

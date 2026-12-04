@@ -141,7 +141,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           >
             <div style={{ minWidth: 0 }}>
               <p style={{ ...eyebrow, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                <span style={{ color: '#69a8ff', whiteSpace: 'nowrap' }}>{p.idx} / 05</span>
+                <span style={{ color: '#69a8ff', whiteSpace: 'nowrap' }}>{p.idx} / {String(PROJECTS.length).padStart(2, '0')}</span>
                 <span style={{ whiteSpace: 'nowrap' }}>{p.platforms}</span>
               </p>
               <h1 style={{ fontSize: 'clamp(2.8rem,6vw,5rem)', lineHeight: 1, letterSpacing: '-.075em', margin: '16px 0 18px', fontWeight: 800 }}>
