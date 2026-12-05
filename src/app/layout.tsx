@@ -47,6 +47,7 @@ export const metadata: Metadata = {
     'Docker',
     'Ansible',
     'OPNsense',
+    'CrowdSec',
     'homelab',
     'ENI Rennes',
     'développeur React Native',

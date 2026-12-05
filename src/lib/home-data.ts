@@ -35,11 +35,11 @@ export const SKILLS: Skill[] = [
   {
     name: 'Conteneurs & virtualisation',
     desc: 'Services conteneurisés en production, découverte de la virtualisation et de l’orchestration.',
-    items: [T('Docker', 'docker', 'prod'), T('Coolify', 'coolify', 'prod', 'a68bfa'), T('Proxmox', 'proxmox', 'lab'), T('Kubernetes', 'kubernetes', 'lab')],
+    items: [T('Docker', 'docker', 'prod'), T('DeployOps', null, 'prod', undefined, 'D'), T('Traefik', 'traefikproxy', 'prod'), T('Proxmox', 'proxmox', 'lab'), T('Kubernetes', 'kubernetes', 'lab')],
   },
   {
     name: 'Automatisation & CI/CD',
-    desc: 'Provisioning d’un VPS de production, versionnement, pipelines de tests et de builds.',
+    desc: 'Provisioning d’un serveur de production Debian 13 en rôles Ansible, versionnement, pipelines de contrôles et de builds.',
     items: [T('Ansible', 'ansible', 'prod', 'edf2f8'), T('Git', 'git', 'pro'), T('GitHub Actions', 'githubactions', 'lab')],
   },
   {
