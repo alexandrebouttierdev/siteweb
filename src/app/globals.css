@@ -190,6 +190,13 @@ button {
   }
 }
 
+/* Illustration « Production / self-hosted » de l'accueil : masquée sur mobile */
+@media (max-width: 640px) {
+  .hero-visual {
+    display: none;
+  }
+}
+
 /* ---------- Schéma du homelab ---------- */
 .lab-row {
   display: flex;
