@@ -25,7 +25,7 @@ export const SKILLS: Skill[] = [
   {
     name: 'Systèmes',
     desc: 'Administration Linux, services systemd, scripts. Windows Server étudié en formation.',
-    items: [T('Linux', 'linux', 'prod', 'edf2f8'), T('Debian', 'debian', 'lab', 'D70A53'), T('systemd', null, 'prod'), T('Bash', 'gnubash', 'lab', 'edf2f8')],
+    items: [T('Linux', 'linux', 'prod', 'edf2f8'), T('Debian', 'debian', 'lab', 'D70A53'), T('systemd', 'systemd', 'prod'), T('Bash', 'gnubash', 'lab', 'edf2f8')],
   },
   {
     name: 'Réseaux',
@@ -35,7 +35,7 @@ export const SKILLS: Skill[] = [
   {
     name: 'Conteneurs & virtualisation',
     desc: 'Services conteneurisés en production, découverte de la virtualisation et de l’orchestration.',
-    items: [T('Docker', 'docker', 'prod'), T('DeployOps', null, 'prod', undefined, 'D'), T('Traefik', 'traefikproxy', 'prod'), T('Proxmox', 'proxmox', 'lab'), T('Kubernetes', 'kubernetes', 'lab')],
+    items: [T('Docker', 'docker', 'prod'), T('DeployOps', 'deployops', 'prod'), T('Traefik', 'traefikproxy', 'prod'), T('Proxmox', 'proxmox', 'lab'), T('Kubernetes', 'kubernetes', 'lab')],
   },
   {
     name: 'Automatisation & CI/CD',
@@ -45,7 +45,7 @@ export const SKILLS: Skill[] = [
   {
     name: 'Supervision',
     desc: 'Métriques, healthchecks, journaux et alertes. Conception de MonoOps.',
-    items: [T('MonoOps', null, 'prod', undefined, 'M'), T('Grafana', 'grafana', 'lab'), T('Prometheus', 'prometheus', 'lab')],
+    items: [T('MonoOps', 'monoops', 'prod'), T('Grafana', 'grafana', 'lab'), T('Prometheus', 'prometheus', 'lab')],
   },
   {
     name: 'Développement',
